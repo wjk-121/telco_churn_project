@@ -1,0 +1,12 @@
+# 本文件只准备客户流失项目自己的 CPU 环境，不复制 GPU 模板环境。
+# 在项目根目录执行 conda env create --file environment.yml 创建环境。
+# 创建成功后执行 conda activate telco_churn，所有 Python 命令都在这个环境执行。
+name: telco_churn
+channels:
+  - defaults
+dependencies:
+  - python=3.12.4
+  - pip
+  - pip:
+      # 运行依赖只维护一份，避免这里和 requirements.txt 的版本不一致。
+      - -r requirements.txt

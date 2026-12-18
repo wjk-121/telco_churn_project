@@ -1,0 +1,67 @@
+# ===== Python 缓存和本机解释器开始 =====
+# 环境本体留在 Conda 环境目录，Git 只记录创建环境所需的配置。
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+envs/
+# ===== Python 缓存和本机解释器结束 =====
+
+# ===== 本机设置、账号凭据和业务文件开始 =====
+# 这些文件可能带密码或客户数据，禁止提交到远程仓库。
+.env
+.env.*
+!.env.example
+config.env
+config.local.*
+*.local
+*.local.*
+database_runtime.json
+db_connection.txt
+db_credential.txt
+.secret_key
+*.pem
+*.key
+/storage/
+/runtime/
+/uploads/
+/data/*
+# 只保留项目原有的 Telco 示例数据，不自动收进新增客户文件。
+!/data/WA_Fn-UseC_-Telco-Customer-Chu.xlsx
+# ===== 本机设置、账号凭据和业务文件结束 =====
+
+# ===== 实验和构建产物开始 =====
+# 保留所有现有本地结果，忽略规则不会删除它们。
+/outputs/*
+!/outputs/results/
+/outputs/results/*
+# 三份小型历史摘要用于现有文档的结果说明与相对链接。
+!/outputs/results/analysis_report.md
+!/outputs/results/model_comparison.csv
+!/outputs/results/feature_report.json
+/work/
+/dist/
+/build/
+node_modules/
+*.log
+*.tmp
+*.bak
+.codex-validation-*/
+# 课程排版模板留在本地，公开代码仓只收产品与开发文档。
+/docs/*.docx
+# ===== 实验和构建产物结束 =====
+
+# ===== 编辑器和操作系统文件开始 =====
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+# ===== 编辑器和操作系统文件结束 =====

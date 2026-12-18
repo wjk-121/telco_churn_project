@@ -1,0 +1,25 @@
+# 文本在 Git 中统一保存为 LF，减少不同电脑提交时的整文件换行差异。
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+*.txt text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# 将来的 Windows 双击入口检出为 CRLF，方便 CMD 和 PowerShell 使用。
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# 二进制资源不做换行转换，也不按文本生成差异。
+*.xlsx binary
+*.docx binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.pkl binary

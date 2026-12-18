@@ -1,0 +1,11 @@
+# 当前命令行算法的直接运行依赖，只安装实际使用的 CPU 库。
+# 先激活 telco_churn，再执行 python -m pip install -r requirements.txt。
+# environment.yml 也读取本文件，新增依赖时在这里统一维护版本。
+# Web 页面、接口和打包工具尚未开发，不提前安装这些功能的依赖。
+pandas==2.2.2
+numpy==1.26.4
+scikit-learn==1.4.2
+matplotlib==3.8.4
+openpyxl==3.1.2
+# utils.py 用 joblib 保存和读取模型，因此显式记录这个依赖的版本。
+joblib==1.4.2
