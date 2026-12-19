@@ -1,0 +1,6 @@
+# 前端工具链使用独立 Conda 环境，不与项目 Python 环境或 PyTorch_GPU 混用。
+name: telco_churn_frontend
+channels:
+  - conda-forge
+dependencies:
+  - nodejs=22.24.0

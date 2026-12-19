@@ -1,0 +1,7 @@
+name: telco_churn_worker
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12.4
+  # 具体运行依赖在模型工作进程接入批次锁定后补齐。
+  # 当前文件只作为专用环境入口，不直接创建或运行任务。

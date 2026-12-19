@@ -5,7 +5,7 @@
 
 ## 当前状态与源码仓库
 
-当前仓库包含命令行算法基础、V1.14 设计方案以及 B01 登录页、B02 工作台导航、B03 列表分页和 B04 图表联动界面预览。B01 已实现明暗主题、表单提示、密码强度、实时校验、Toast 和三种人机验证演示。B02 已实现桌面顶部栏、角色导航、移动抽屉、底部导航、隐私遮挡、搜索浮层和操作反馈。B03 已实现内存客户列表的搜索、筛选、排序、分页、手机卡片、列设置、批量选择、骨架刷新和客户详情预览。B04 已实现风险图表点按与键盘联动、空数据与失败状态、风险详情、带筛选打开名单和返回工作台。真实账号、权限、MySQL 业务库、启动器与安装包仍按开发批次逐步接入。产品目标见[最新版设计方案](docs/电信客户流失分析与留存系统设计方案.md)，前端说明见[frontend/README.md](frontend/README.md)。
+当前仓库包含命令行算法基础、V1.15 脚手架接入设计方案以及 B01 登录页、B02 工作台导航、B03 列表分页和 B04 图表联动界面预览。B01–B04 原型继续保留在 `frontend/`，脚手架前端已复制到 `frontend-scaffold/`，Spring Boot 后端已复制到 `backend/scaffold-system/`，Python 模型工作进程入口已建立在 `model-worker/`。真实账号、权限、MySQL 业务库、Redis、启动器与安装包仍按开发批次逐步接入。产品目标见[最新版设计方案](docs/电信客户流失分析与留存系统设计方案.md)，脚手架迁移说明见[docs/脚手架接入说明.md](docs/脚手架接入说明.md)，原型说明见[frontend/README.md](frontend/README.md)。
 
 业务代码使用 Git 管理，远程仓库为 [wjk-121/telco_churn_project](https://github.com/wjk-121/telco_churn_project)，本地远程名称为 `origin`，主分支为 `main`。未来的打包仓独立管理，不能把打包仓的完整目录和历史塞进这个业务仓。
 
@@ -26,6 +26,10 @@
 ```text
 telco_churn_project/
 ├── main.py                    # 从项目根目录启动实验
+├── backend/scaffold-system/    # Spring Boot 脚手架后端业务副本
+├── frontend-scaffold/          # Vue 3 + TypeScript 脚手架前端业务副本
+├── model-worker/               # Python 模型工作进程目录
+├── prototypes/frontend-b01-b04/ # B01–B04 原型参考副本
 ├── telco_churn/                # 实验源码包
 │   ├── __init__.py
 │   ├── __main__.py             # python -m telco_churn 入口
