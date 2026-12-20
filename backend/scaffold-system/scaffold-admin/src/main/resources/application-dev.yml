@@ -3,9 +3,10 @@ spring:
     banner-mode: console
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:scaffold_system}?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true
+    # 开发侧只连接本机已有 MySQL 9.0.1，不启动或停止另一套数据库。
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:telco_churn_dev}?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true
     username: ${DB_USERNAME:root}
-    password: ${DB_PASSWORD:root}
+    password: ${DB_PASSWORD:}
     hikari:
       data-source-properties:
         connectionTimeZone: "${DB_TIMEZONE:+08:00}"
@@ -13,7 +14,8 @@ spring:
   data:
     redis:
       host: ${REDIS_HOST:localhost}
-      port: ${REDIS_PORT:6379}
+      # B06 预留独立开发 Redis 端口，避免和其他项目互相覆盖。
+      port: ${REDIS_PORT:6380}
       password: ${REDIS_PASSWORD:}
 
 logging:

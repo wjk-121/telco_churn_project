@@ -5,12 +5,14 @@ spring:
     active: dev
 
 server:
-  port: 8080
+  # B06 开发后台固定使用 5100，客户安装包也从 5100 起按端口范围顺延。
+  port: ${BACKEND_PORT:5100}
 
 scaffold:
   api-prefix: /api
   jwt:
-    secret: "${JWT_SECRET}"
+    # 开发环境允许使用临时密钥，客户包必须在安装时生成独立密钥。
+    secret: "${JWT_SECRET:dev-only-change-me}"
     expires-seconds: 7200
 
 mybatis-plus:

@@ -5,7 +5,30 @@
 
 ## 当前状态与源码仓库
 
-当前仓库包含命令行算法基础、V1.15 脚手架接入设计方案以及 B01 登录页、B02 工作台导航、B03 列表分页和 B04 图表联动界面预览。B01–B04 原型继续保留在 `frontend/`，脚手架前端已复制到 `frontend-scaffold/`，Spring Boot 后端已复制到 `backend/scaffold-system/`，Python 模型工作进程入口已建立在 `model-worker/`。真实账号、权限、MySQL 业务库、Redis、启动器与安装包仍按开发批次逐步接入。产品目标见[最新版设计方案](docs/电信客户流失分析与留存系统设计方案.md)，脚手架迁移说明见[docs/脚手架接入说明.md](docs/脚手架接入说明.md)，原型说明见[frontend/README.md](frontend/README.md)。
+当前仓库包含命令行算法基础、V1.15 脚手架接入设计方案以及 B01 登录页、B02 工作台导航、B03 列表分页和 B04 图表联动界面预览。B01–B04 原型继续保留在 `frontend/`，脚手架前端已复制到 `frontend-scaffold/`，Spring Boot 后端已复制到 `backend/scaffold-system/`，Python 模型工作进程入口已建立在 `model-worker/`。B05 已完成脚手架目录与公共链路接入，B06 已完成开发环境检查、配置模板、启动停止入口、控制台日志、模型健康占位服务和一次完整联调。当前 MySQL 9.0.1、项目本地 Maven、Redis 6380、Spring Boot 5100、模型健康接口 5200、Vite 5173 以及 Vite 到后端的 API 代理均已实际通过。Java 当前检测到 21，设计目标仍为 17，后续打包前需要锁定 Java 17。真实账号、权限、业务接口和安装包继续按开发批次接入。产品目标见[最新版设计方案](docs/电信客户流失分析与留存系统设计方案.md)，脚手架迁移说明见[docs/脚手架接入说明.md](docs/脚手架接入说明.md)，原型说明见[frontend/README.md](frontend/README.md)。
+
+### B06 开发运行入口
+
+B06 的开发入口使用项目专用 Conda 环境 `telco_churn`，不会调用系统 Python、base 或 `PyTorch_GPU`。启动器只检查本机 MySQL 9.0.1 的 `127.0.0.1:3306`，不会启动、停止或强杀本机 MySQL。Redis 只有在 `config/dev.env` 明确配置 `REDIS_SERVER_CMD` 时才由启动器创建，已经运行的外部 Redis 只做检查，不会被停止。Spring Boot 会先构建 `scaffold-admin` 及其模块，再运行生成的 JAR，避免把 `spring-boot:run` 错误执行到父模块。
+
+首次使用时复制配置模板并填写本机开发库密码。真实配置文件已被 Git 忽略。
+
+```powershell
+Copy-Item config/dev.env.example config/dev.env
+# 在 config/dev.env 中填写 DB_PASSWORD，并按实际情况填写 MAVEN_CMD、REDIS_SERVER_CMD
+
+启动开发环境.bat       # 检查通过后启动 Redis、模型健康占位服务、Spring Boot 和 Vite
+启动后端.bat           # 只启动后端、Redis 和模型健康占位服务
+开发者工具箱.bat       # 检查环境、查看本次进程状态或停止本次进程
+停止开发环境.bat       # 只停止本启动器记录的项目进程
+```
+
+也可以直接使用项目 Conda 运行检查。启动器会把日志和本次进程记录写入被忽略的 `storage/development/`。B06 的模型进程目前只是本机健康占位服务，提供 `/health` 和 `/ready`，不读取客户数据、不训练模型、不连接数据库，真实任务执行会在后续批次接入。
+
+```powershell
+conda run --no-capture-output -n telco_churn python scripts/launcher.py check
+conda run --no-capture-output -n telco_churn python scripts/launcher.py status
+```
 
 业务代码使用 Git 管理，远程仓库为 [wjk-121/telco_churn_project](https://github.com/wjk-121/telco_churn_project)，本地远程名称为 `origin`，主分支为 `main`。未来的打包仓独立管理，不能把打包仓的完整目录和历史塞进这个业务仓。
 

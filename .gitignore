@@ -30,6 +30,7 @@ db_credential.txt
 *.pem
 *.key
 /storage/
+/config/dev.env
 /runtime/
 /uploads/
 /data/*
