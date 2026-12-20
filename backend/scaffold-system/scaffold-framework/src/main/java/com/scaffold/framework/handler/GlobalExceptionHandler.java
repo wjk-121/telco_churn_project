@@ -22,7 +22,13 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(BusinessException.class)
     public ResponseEntity<R<Void>> handleBusinessException(BusinessException ex) {
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(R.error(ex.code(), ex.getMessage()));
+        // 业务异常里的 code 可能是 403、409 或 500。让 HTTP 状态和响应体保持一致，
+        // 局域网初始化被拒绝时浏览器和网关才能正确识别为禁止写入，而不是普通表单错误。
+        HttpStatus status = HttpStatus.resolve(ex.code());
+        if (status == null || status.is1xxInformational() || status.is2xxSuccessful()) {
+            status = HttpStatus.BAD_REQUEST;
+        }
+        return ResponseEntity.status(status).body(R.error(ex.code(), ex.getMessage()));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

@@ -374,6 +374,7 @@ public class SystemManagementService {
 
     @Transactional
     public void updateUser(Long id, UserWriteRequest request) {
+        ensureSuperAdminIsUntouchable(id, "修改");
         Map<String, Object> row = new LinkedHashMap<>();
         row.put("nickname", trimToNull(request.getNickname()));
         row.put("phone", request.getPhone());
@@ -397,9 +398,7 @@ public class SystemManagementService {
         if (status == null || (status != 0 && status != 1)) {
             throw new BusinessException("用户状态只能为正常或停用");
         }
-        if (id == 1L && status == 0) {
-            throw new BusinessException("内置管理员不允许停用");
-        }
+        ensureSuperAdminIsUntouchable(id, "停用");
         if (mapper.updateUserStatus(id, status, currentUsername()) == 0) {
             throw new BusinessException("用户不存在或已删除");
         }
@@ -418,9 +417,7 @@ public class SystemManagementService {
 
     @Transactional
     public void deleteUser(Long id) {
-        if (id == 1L) {
-            throw new BusinessException("内置管理员不允许删除");
-        }
+        ensureSuperAdminIsUntouchable(id, "删除");
         if (mapper.softDeleteUser(id, currentUsername()) == 0) {
             throw new BusinessException("用户不存在或已删除");
         }
@@ -765,6 +762,16 @@ public class SystemManagementService {
         mapper.deleteUserRoles(userId);
         if (roleIds != null) {
             roleIds.forEach(roleId -> mapper.insertUserRole(userId, roleId));
+        }
+    }
+
+    /**
+     * 超级管理员是系统唯一生命线。页面权限可以拦截普通操作，后端还要再次阻止
+     * 停用、删除和编辑角色，避免直接调用 API 把最后一个超管变成普通账号。
+     */
+    private void ensureSuperAdminIsUntouchable(Long userId, String action) {
+        if (mapper.countSuperAdminUser(userId) > 0) {
+            throw new BusinessException("超级管理员账号不能被" + action + "，如需处理请由运维直接维护数据库");
         }
     }
 

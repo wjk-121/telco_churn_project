@@ -41,6 +41,10 @@ public class SecurityConfig {
                         .requestMatchers("/api/health").permitAll()
                         .requestMatchers("/api/auth/captcha").permitAll()
                         .requestMatchers("/api/auth/login").permitAll()
+                        // 首次启动还没有账号，状态和本机初始化接口必须允许匿名访问。
+                        // 是否为服务器本机由 SetupController 再检查一次，不能只依赖这里放行。
+                        .requestMatchers("/api/setup/status").permitAll()
+                        .requestMatchers("/api/setup/super-admin").permitAll()
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);

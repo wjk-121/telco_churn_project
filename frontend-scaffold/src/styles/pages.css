@@ -198,6 +198,79 @@
   .login-card { will-change: auto; }
 }
 
+/* ── 首次初始化 · 服务器主机安全门禁 ──────────────────────────
+   这个页面和登录页共用珍珠玻璃材质，但单独控制宽度，确保字段完整可读。
+   桌面端保持居中且不产生多余滚动，手机端按屏幕高度自然垂直滚动。 */
+.setup-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 32px 20px 22px;
+  overflow: hidden;
+  background:
+    radial-gradient(65% 70% at 14% 8%, rgba(76, 141, 255, .14), transparent 70%),
+    radial-gradient(55% 65% at 88% 88%, rgba(130, 221, 45, .11), transparent 70%),
+    var(--stage);
+}
+.setup-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .42;
+  background-image: linear-gradient(rgba(var(--shade), .055) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--shade), .055) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: radial-gradient(70% 70% at 50% 50%, #000 16%, transparent 100%);
+}
+.setup-orbit { position: absolute; z-index: -1; border: 1px solid rgba(76, 141, 255, .16); border-radius: 999px; pointer-events: none; transform: rotate(-18deg); }
+.setup-orbit-a { width: 680px; height: 260px; top: -110px; right: -120px; }
+.setup-orbit-b { width: 520px; height: 180px; bottom: -80px; left: -90px; border-color: rgba(130, 221, 45, .14); transform: rotate(24deg); }
+.setup-card { width: min(100%, 500px); max-height: calc(100dvh - 86px); overflow: auto; padding: 30px 32px 24px; border-radius: var(--r-xl); }
+.setup-brand { display: flex; align-items: center; gap: 11px; margin-bottom: 26px; }
+.setup-brand b { display: block; font-size: 14px; font-weight: 700; }
+.setup-brand small { display: block; margin-top: 1px; color: var(--ink-soft); font-family: var(--font-mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.setup-form-wrap h1, .setup-state h1 { margin-top: 8px; font-size: 26px; line-height: 1.2; letter-spacing: -.03em; }
+.setup-subtitle, .setup-state p { margin-top: 8px; color: var(--ink-soft); font-size: 13px; line-height: 1.65; }
+.setup-callout, .setup-note { display: flex; align-items: flex-start; gap: 8px; margin-top: 17px; padding: 10px 12px; border-radius: var(--r-sm); color: var(--blue); background: var(--blue-soft); font-size: 12px; line-height: 1.55; }
+.setup-callout svg, .setup-note svg { flex: none; margin-top: 1px; }
+.setup-form { display: flex; flex-direction: column; gap: 15px; margin-top: 22px; }
+.setup-form .input-shell { height: 42px; }
+.setup-strength { margin-top: 8px; }
+.setup-strength-head { display: flex; justify-content: space-between; align-items: center; color: var(--ink-soft); font-size: 11px; }
+.setup-strength-head b { color: var(--leaf-text); font-weight: 650; }
+.setup-strength-track { height: 4px; margin-top: 6px; overflow: hidden; border-radius: 999px; background: rgba(var(--shade), .1); }
+.setup-strength-track span { display: block; height: 100%; min-width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--red), #f1b73b 45%, var(--lime)); transition: width .25s ease; }
+.setup-error { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: var(--r-sm); color: var(--red-text); background: var(--red-soft); font-size: 12.5px; }
+.setup-footnote { display: flex; align-items: flex-start; gap: 7px; margin-top: 17px; color: var(--ink-faint); font-size: 11px; line-height: 1.55; }
+.setup-footnote svg { flex: none; margin-top: 1px; }
+.setup-state { display: flex; flex-direction: column; align-items: flex-start; }
+.setup-state-icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: var(--r-md); color: var(--blue); background: var(--blue-soft); }
+.setup-state-success .setup-state-icon { color: var(--leaf-text); background: var(--lime-soft); }
+.setup-state-danger .setup-state-icon { color: var(--red-text); background: var(--red-soft); }
+.setup-state .btn { margin-top: 20px; }
+.setup-state .mono { color: var(--ink); }
+.setup-loading { display: flex; flex-direction: column; gap: 10px; color: var(--ink-soft); font-size: 12px; }
+.setup-skeleton-title { width: 46%; height: 26px; margin-bottom: 8px; }
+.setup-skeleton-line { width: 92%; }
+.setup-skeleton-line.is-short { width: 68%; margin-bottom: 10px; }
+.setup-loading .spinner { align-self: flex-start; width: 18px; height: 18px; margin-top: 3px; }
+.setup-footer { position: absolute; bottom: 16px; color: var(--ink-faint); font-family: var(--font-mono); font-size: 10px; letter-spacing: .05em; }
+
+@media (max-width: 600px), (max-height: 720px) {
+  .setup-page { display: block; min-height: 100dvh; padding: 18px 14px 48px; overflow-y: auto; }
+  .setup-card { max-height: none; margin: 0 auto; padding: 23px 20px 21px; }
+  .setup-brand { margin-bottom: 22px; }
+  .setup-form-wrap h1, .setup-state h1 { font-size: 23px; }
+  .setup-footer { position: static; display: block; margin-top: 15px; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .setup-strength-track span { transition: none; }
+}
+
 /* ── 工作台 · 主次布局（Bento） ──────────────────────────────── */
 .bento-grid {
   display: grid;

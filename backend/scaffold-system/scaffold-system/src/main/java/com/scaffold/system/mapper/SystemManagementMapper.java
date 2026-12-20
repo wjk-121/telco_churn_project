@@ -479,6 +479,16 @@ public interface SystemManagementMapper {
             """)
     long countUsername(@Param("username") String username, @Param("excludeId") Long excludeId);
 
+    /** 按角色编码识别唯一超管，不依赖用户自增 ID，兼容首次初始化后 ID 不为 1 的情况。 */
+    @Select("""
+            SELECT COUNT(*)
+            FROM sys_user_role ur
+            JOIN sys_user u ON u.id = ur.user_id AND u.deleted = 0
+            JOIN sys_role r ON r.id = ur.role_id AND r.role_code = 'super_admin'
+            WHERE ur.user_id = #{userId}
+            """)
+    long countSuperAdminUser(@Param("userId") Long userId);
+
     @Insert("""
             INSERT INTO sys_user (username, password, nickname, phone, email, dept_id, status, create_by, update_by)
             VALUES (#{row.username}, #{row.password}, #{row.nickname}, #{row.phone}, #{row.email}, #{row.deptId}, #{row.status}, #{operator}, #{operator})
